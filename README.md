@@ -1,5 +1,7 @@
 # Loan PD model — rewritten pipeline
 
+> **Data:** synthetic loan dataset (93,114 rows, 10.8% default rate) generated for this project; no real customer data is used.
+
 Two rebuilt scripts that produce a **trustworthy** Probability-of-Default (PD) model
 instead of one with meaningless probabilities.
 
