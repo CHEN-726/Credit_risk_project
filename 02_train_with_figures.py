@@ -130,17 +130,17 @@ y = df["is_default"].astype(int)
 # (full IV table → outputs/iv_report.csv from 01_data_clean.py)
 #
 # KEPT  (IV >= 0.02, distinct signals, no segment overlap):
-#   LTI                        IV = 0.44  🔥 강
-#   historical_missed_payments IV = 0.16  ✅ 중
-#   loan_amount                IV = 0.05  ⚠️ 약
-#   income                     IV = 0.04  ⚠️ 약
+#   LTI                        IV = 0.44  (strong)
+#   historical_missed_payments IV = 0.16  (medium)
+#   loan_amount                IV = 0.05  (weak)
+#   income                     IV = 0.04  (weak)
 #
 # DROPPED vs previous version:
-#   data_quality_risk   IV = 0.006  ❌ 废 — pure noise
-#   phone_valid         IV = 0.000  ❌ 废 — no signal in synthetic data
-#   income_missing      IV = 0.000  ❌ 废 — no signal
-#   loan_amount_missing IV = 0.000  ❌ 废 — no signal
-#   tags                IV = 0.000  ❌ 废 — no signal
+#   data_quality_risk   IV = 0.006  dropped: pure noise
+#   phone_valid         IV = 0.000  dropped: no signal in synthetic data
+#   income_missing      IV = 0.000  dropped: no signal
+#   loan_amount_missing IV = 0.000  dropped: no signal
+#   tags                IV = 0.000  dropped: no signal
 #
 # Segment columns (LTI_segment etc.) are kept in loan_cleaned.csv for
 # business reporting but NOT fed to the model — GB finds its own splits.
